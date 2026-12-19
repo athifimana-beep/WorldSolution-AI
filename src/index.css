@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #060b18;
+  --color-navy-900: #0a1122;
+  --color-navy-850: #0e172b;
+  --color-navy-800: #121e36;
+  --color-navy-700: #1c2a45;
+  --color-navy-600: #293c5f;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #060b18;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: #22d3ee;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 48s linear infinite;
+  transform-origin: center;
+}
+
+.animate-slow-orbit-reverse {
+  animation: slowOrbit 64s linear infinite reverse;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse,
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
